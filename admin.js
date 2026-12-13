@@ -49,12 +49,12 @@
 
   // ---------- Helpers ----------
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, ms) {
     const t = $('toast');
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2200);
   }
 
   async function persist() {
@@ -67,7 +67,7 @@
         toast('Session expired. Sign in again.');
         showAdmin(false);
       } else {
-        toast('Could not save. Your changes were not stored.');
+        toast('Could not save: ' + err.message, 12000);
         list = await FacultyStore.load();
         render();
       }

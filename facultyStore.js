@@ -48,7 +48,13 @@
       body: body === undefined ? undefined : JSON.stringify(body)
     });
     if (r.status === 401) { const e = new Error('Not signed in'); e.code = 401; throw e; }
-    if (!r.ok) throw new Error('Request failed');
+    if (!r.ok) {
+      let detail = '';
+      try { detail = (await r.json()).detail || ''; } catch (x) { /* not json */ }
+      const e = new Error(detail || ('Request failed (' + r.status + ')'));
+      e.status = r.status;
+      throw e;
+    }
   }
 
   const save = (list) => send('PUT', list.map(normalize));
