@@ -2,7 +2,9 @@
 [hidden] { display: none !important; }
 
 #adminView { display: flex; flex-direction: column; min-height: 100vh; }
-
+html {
+  -webkit-tap-highlight-color: transparent;
+}
 select {
   padding: 6px 12px;
   border-radius: 50px;
