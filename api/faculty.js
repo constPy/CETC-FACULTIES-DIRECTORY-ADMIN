@@ -57,6 +57,7 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (err) {
     console.error(err);
-    return res.status(500).json({ error: 'Server error' });
+    // Only signed-in admins can reach this point for PUT/DELETE, so the detail is safe to show.
+    return res.status(500).json({ error: 'Server error', detail: isAdmin(req) ? err.message : undefined });
   }
 };

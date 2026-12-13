@@ -46,18 +46,34 @@ function cookieString(value, maxAge) {
   return `${COOKIE}=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${secure}`;
 }
 
-// Storage: Upstash Redis through its REST API (Vercel Marketplace integration).
+// Finds the Upstash REST url/token even when Vercel added a custom prefix
+// (for example STORAGE_KV_REST_API_URL).
+function storageEnv(readOnlyFirst) {
+  const e = process.env;
+  const keys = Object.keys(e);
+  const find = (re, skipReadOnly) => {
+    const k = keys.find(k => re.test(k) && !(skipReadOnly && /READ_ONLY/.test(k)));
+    return k ? String(e[k]).trim().replace(/^["']|["']$/g, '') : '';
+  };
+  let url = e.KV_REST_API_URL || e.UPSTASH_REDIS_REST_URL || find(/(REST_API_URL|REDIS_REST_URL)$/);
+  let token = (readOnlyFirst && (e.KV_REST_API_READ_ONLY_TOKEN || find(/READ_ONLY_TOKEN$/))) ||
+    e.KV_REST_API_TOKEN || e.UPSTASH_REDIS_REST_TOKEN || find(/(REST_API_TOKEN|REDIS_REST_TOKEN)$/, true);
+  url = String(url || '').trim();
+  if (url && !/^https?:\/\//.test(url)) url = 'https://' + url;
+  return { url, token: String(token || '').trim() };
+}
+
 async function redis(command) {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) throw new Error('Storage is not configured');
+  const { url, token } = storageEnv(false);
+  if (!url || !token) throw new Error('Storage is not configured (no Upstash REST url/token in this project)');
   const r = await fetch(url, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify(command)
   });
-  const j = await r.json();
-  if (!r.ok || j.error) throw new Error(j.error || 'Storage error');
+  let j = {};
+  try { j = await r.json(); } catch (x) { /* not json */ }
+  if (!r.ok || j.error) throw new Error('Storage error ' + r.status + ': ' + (j.error || 'no details'));
   return j.result;
 }
 
