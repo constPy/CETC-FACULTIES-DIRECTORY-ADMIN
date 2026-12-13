@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="photos/CETCCsu.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin - ITE Faculty Directory</title>
+</head>
+<body class="login-page">
+
+  <!-- Sign in -->
+  <section class="card" id="loginView">
+    <h1>Admin sign in</h1>
+    <p class="desc">Only administrators can edit the faculty directory.</p>
+    <form id="loginForm" autocomplete="off">
+      <div class="field">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" type="text" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" required>
+      </div>
+      <div class="error" id="loginError" role="alert">Incorrect username or password.</div>
+      <button type="submit">Sign in</button>
+    </form>
+    <footer><a href="https://YOUR-CLIENT-SITE.vercel.app/directorySystem.html">Back to directory</a></footer>
+  </section>
+
+  <!-- Admin panel -->
+  <div id="adminView" hidden>
+    <header>
+      <h1><span><img class="logo" src="photos/CETCCsu.png" alt=""></span>Manage faculty directory</h1>
+      <span class="header-links">
+        <a class="logoutBtn" href="https://YOUR-CLIENT-SITE.vercel.app/directorySystem.html">View directory</a>
+        <a class="logoutBtn" href="#" id="logoutBtn">Log out</a>
+      </span>
+    </header>
+
+    <main>
+      <div class="search-box admin-toolbar">
+        <input type="text" id="adminSearch" placeholder="Search by name, code, or subject..." autocomplete="off">
+        <div class="toolbar-row">
+          <div class="year-select">
+            <label for="adminYear">Show by year:</label>
+            <select id="adminYear">
+              <option value="all">All years</option>
+              <option value="1">1st year</option>
+              <option value="2">2nd year</option>
+              <option value="3">3rd year</option>
+              <option value="4">4th year</option>
+            </select>
+          </div>
+          <button type="button" id="addBtn">Add instructor</button>
+        </div>
+      </div>
+
+      <div class="result-count" id="adminCount"></div>
+      <div class="ledger" id="adminList"></div>
+
+      <div class="data-tools">
+        <button type="button" class="btn-ghost" id="exportBtn">Export JSON</button>
+        <button type="button" class="btn-ghost" id="importBtn">Import JSON</button>
+        <button type="button" class="btn-danger-ghost" id="resetBtn">Reset to defaults</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / edit dialog -->
+  <dialog id="editDialog">
+    <form id="editForm" novalidate>
+      <h2 id="editTitle">Add instructor</h2>
+      <div class="field">
+        <label for="fName">Instructor name</label>
+        <input id="fName" type="text" placeholder="Asst. Prof. Juan D. Cruz" required>
+      </div>
+      <div class="field">
+        <label for="fSubject">Subject</label>
+        <input id="fSubject" type="text" placeholder="Computer Programming 1" required>
+      </div>
+      <div class="field">
+        <label for="fSubcode">Subject code</label>
+        <input id="fSubcode" type="text" placeholder="CS 221">
+      </div>
+      <div class="field">
+        <label for="fYear">Year level</label>
+        <select id="fYear">
+          <option value="1">1st year</option>
+          <option value="2">2nd year</option>
+          <option value="3">3rd year</option>
+          <option value="4">4th year</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fCodes">Instructor codes</label>
+        <input id="fCodes" type="text" placeholder="5420, 5423, 5424" required>
+        <span class="hint">Separate multiple codes with commas.</span>
+      </div>
+      <div class="error" id="formError" role="alert"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-ghost" id="cancelBtn">Cancel</button>
+        <button type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm dialog -->
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn-ghost">Cancel</button>
+        <button type="submit" value="ok" id="confirmOk" class="btn-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="facultyStore.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* Admin page additions. Loaded after style.css. */
+[hidden] { display: none !important; }
+
+#adminView { display: flex; flex-direction: column; min-height: 100vh; }
+
+select {
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: var(--panel-raised);
+  border: 1px solid var(--hairline);
+  color: #0e0000;
+  font-family: 'Lexend', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+select:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.card h1 { color: var(--parchment); }
+.card footer a { color: var(--muted); }
+
+.admin-toolbar .toolbar-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+#addBtn { padding: 9px 18px; border-radius: 20px; font-size: 13.5px; }
+
+.admin-row { align-items: flex-start; }
+.admin-row .codes { flex: 0 1 220px; }
+.year-badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--panel-raised);
+  border: 1px solid var(--hairline);
+  color: var(--parchment-dim);
+  white-space: nowrap;
+}
+.row-actions { display: flex; gap: 8px; }
+.row-actions button, .btn-ghost, .btn-danger, .btn-danger-ghost {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+
+.btn-ghost {
+  background: var(--panel-raised);
+  color: var(--parchment);
+  border: 1px solid var(--hairline);
+  font-weight: 500;
+}
+.btn-ghost:hover { background: #dcdbe3; border-color: var(--amber); }
+
+.btn-danger { background: #b6321b; color: #fff; }
+.btn-danger:hover { background: #8f2815; }
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  font-weight: 500;
+}
+.btn-danger-ghost:hover { background: var(--amber); color: #fff; }
+
+.data-tools {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+.data-tools .btn-danger-ghost { margin-left: auto; }
+
+/* Dialogs */
+dialog {
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0;
+  width: min(440px, calc(100vw - 32px));
+  background: var(--panel);
+  color: var(--parchment);
+  font-family: 'Lexend', sans-serif;
+}
+dialog::backdrop { background: rgba(26, 25, 25, 0.5); }
+dialog form { padding: 24px; gap: 16px; }
+dialog h2 { margin: 0; font-size: 18px; }
+dialog p { margin: 0; font-size: 14px; color: var(--parchment-dim); line-height: 1.5; }
+dialog .hint { font-size: 12px; color: var(--muted); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px;
+  transform: translate(-50%, 20px);
+  background: var(--parchment); color: #fff;
+  padding: 10px 18px; border-radius: 20px;
+  font-size: 13px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 500px) {
+  .data-tools .btn-danger-ghost { margin-left: 0; }
+}
