@@ -14,7 +14,7 @@ select {
   cursor: pointer;
 }
 select:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: none;
   outline-offset: 2px;
 }
 
