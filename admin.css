@@ -30,7 +30,11 @@ select:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible
 #addBtn { padding: 9px 18px; border-radius: 20px; font-size: 13.5px; }
 
 .admin-row { align-items: flex-start; }
-.admin-row .codes { flex: 0 1 220px; }
+.admin-row .codes { flex: none; width: 220px; }
+
+@media (max-width: 600px) {
+  .admin-row .codes { width: auto; height: auto; min-height: 0; }
+}
 .year-badge {
   font-size: 12px;
   padding: 4px 10px;
