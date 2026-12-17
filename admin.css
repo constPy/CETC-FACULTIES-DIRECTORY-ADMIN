@@ -107,6 +107,9 @@ dialog .hint { font-size: 12px; color: var(--muted); }
 
 }
 @media (max-width: 600px) {
-  .admin-row .codes {
-    flex: 0 0 auto;
+  #adminList .admin-row .codes {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
   }
+}
