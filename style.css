@@ -163,6 +163,7 @@ body.lookup-page {
 
 header {
   position: sticky;
+  background-color: #f5f5f5;
   top: 0;
   z-index: 10;
   display: flex;
