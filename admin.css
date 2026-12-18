@@ -121,3 +121,22 @@ dialog .hint { font-size: 12px; color: var(--muted); }
     border-bottom: none;
   }
 }
+
+.loader-title {
+  font-size: clamp(1.4rem, 8vw, 2.6rem);  /* scales with screen width */
+  letter-spacing: 0.18em;                  /* was too wide on mobile */
+  white-space: nowrap;                     /* never break mid-word */
+  text-align: center;
+  padding-left: 0.18em;                    /* offsets trailing letter-spacing so it's truly centered */
+}
+
+.loader-sub {
+  font-size: clamp(0.7rem, 3.4vw, 1rem);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .loader-title { letter-spacing: 0.12em; }
+  .loader-sub   { letter-spacing: 0.2em; }
+}
