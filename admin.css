@@ -5,6 +5,10 @@
 html {
   -webkit-tap-highlight-color: transparent;
 }
+header {
+  position: static !important;
+  top: auto !important;
+}
 select {
   padding: 6px 12px;
   border-radius: 50px;
