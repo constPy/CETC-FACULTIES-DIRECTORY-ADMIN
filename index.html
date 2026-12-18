@@ -132,6 +132,21 @@
                 transform: translateY(-8px);
             }
         }
+
+@media (max-width: 600px) {
+    .splash-screen {
+        padding: 24px 12px;   /* less side padding = more room for the title */
+    }
+
+    .splash-title {
+        font-size: 8.6vw;     /* ~31px on a 360px phone (original was ~35px) */
+        flex-wrap: nowrap;    /* keeps "CETC FACULTY" on one line */
+    }
+
+    .splash-subtitle {
+        font-size: 0.95rem;   /* almost the original size */
+    }
+}
     </style>
 </head>
 <body>
