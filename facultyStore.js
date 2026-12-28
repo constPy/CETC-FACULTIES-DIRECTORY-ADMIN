@@ -1,5 +1,4 @@
 // Shared data layer for the public directory and the admin page.
-// If nothing has been saved yet, the defaults below are used. Each entry is one instructor + one subject + one year.
 (function () {
     const DEFAULTS = [
     { id: 's1', year: 1, name: 'Instr. Alfrasier K. Asaili', codes: ['5420', '5423', '5424'], subcode: 'CS 221', subject: 'Computer Programming 1' },
